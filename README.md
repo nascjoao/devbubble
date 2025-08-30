@@ -3,22 +3,52 @@
 > **⚠️ INITIAL RELEASE - v0.1.0**  
 > Basic widget only. No debugging functionality yet. API will change significantly.
 
-A lightweight development debugging overlay widget for web applications, inspired by Next.js development error overlay.
+**DevBubble is a development-only debugging overlay widget** that displays logs, errors, and debug information in a beautiful, user-friendly interface during development.
 
-## 🚧 Current Status
+**🎯 Core Philosophy:** DevBubble is a **display layer** - your application detects issues, DevBubble makes them beautiful and accessible.
 
-DevBubble v0.1.0 is an **initial release** with basic infrastructure:
+## 🚧 Current Status (v0.1.0)
 
-- ✅ Basic floating bubble widget (displays emoji, shows alert on click)
-- ✅ Configurable positioning (top-left, top-right, bottom-left, bottom-right)
-- ✅ TypeScript support with full type declarations
-- ✅ ES modules and UMD build formats
-- ✅ Clean initialization API with `init()` function
-- ❌ **Missing:** Actual debugging/logging functionality
-- ❌ **Missing:** Log display interface
-- ❌ **Missing:** Real developer tools features
+- ✅ Basic floating bubble widget (emoji + alert on click)
+- ✅ Configurable positioning 
+- ✅ TypeScript + ES/UMD builds
+- ❌ **Missing:** Logging API, real interface, debugging features
 
-**What it currently does:** Shows a floating bubble emoji that displays an alert when clicked. That's it - but the foundation is ready for real features!
+## 🎯 Next Version (v0.2.0)
+
+### Planned Minimal API
+```typescript
+import { init, error, warn, log } from 'devbubble';
+
+init({ enabled: true, position: 'bottom-right' });
+
+// Simple usage
+error('Email validation failed');
+
+// With rich context
+error('Database connection failed', {
+  description: 'Could not connect after 3 retries',
+  database: 'users',
+  retryCount: 3
+});
+
+warn('Deprecated method used', {
+  description: 'This will be removed in v2.0.0',
+  method: 'oldFunction()'
+});
+
+log('User action completed', {
+  description: 'Form submitted successfully',
+  action: 'form-submit',
+  userId: 'user-123'
+});
+```
+
+### Planned Interface
+- **Expandable bubble** - click to see logs
+- **Categorized list** - colors by type (error/warn/log)  
+- **Rich context** - expandable objects
+- **Timestamps** - when each event occurred
 
 ## 🎯 Installation
 
@@ -80,24 +110,57 @@ pnpm build        # Build library for production
 pnpm dev          # Start Vite development server
 ```
 
+## 🎯 How It Works
+
+```typescript
+// 1. Your app detects a problem
+if (!email.includes('@')) {
+  
+  // 2. Report to DevBubble with clear summary
+  devBubble.error('Email validation failed', { 
+    description: 'Email must contain @ symbol',
+    field: 'email',
+    value: email,
+    component: 'UserForm' 
+  });
+  
+  // 3. DevBubble displays it visually
+  // (bubble shows red dot, panel shows structured info when clicked)
+}
+```
+
+**Responsibility split:**
+- **Your app:** Detects issues, validates data, decides what to report
+- **DevBubble:** Receives, formats and displays information beautifully
+
+## 📚 Documentation
+
+- **[Architecture](ARCHITECTURE.md)** - Core principles and design philosophy
+- **[Contributing](CONTRIBUTING.md)** - How to contribute to the project  
+- **[API Reference](docs/api.md)** - Detailed API documentation *(planned for v0.2.0)*
+
 ## 📖 Roadmap
 
-- [x] **v0.1.0**: Basic floating bubble widget with positioning (current release)
-- [ ] **v0.2.0**: Logging API methods (info, warn, error, debug)
-- [ ] **v0.3.0**: Expandable log panel interface
-- [ ] **v0.4.0**: React wrapper component and hooks
-- [ ] **v0.5.0**: Advanced features and customization options
-- [ ] **v1.0.0**: Stable API with comprehensive documentation
+### Next Versions
+- [x] **v0.1.0**: Basic widget + positioning *(current)*
+- [ ] **v0.2.0**: Essential API (`error()`, `warn()`, `log()`) + expandable panel
+- [ ] **v0.3.0**: Filtering, search and better context formatting
+- [ ] **v0.4.0**: Themes, advanced configuration
+- [ ] **v1.0.0**: Stable API + comprehensive documentation
+
+### Pending Decisions for v0.2.0
+- Auto-removal strategy for production
+- In-memory log limits
+- Optional `console.*` interception
 
 ## 🤝 Contributing
 
-This project is in active collaborative development. If you're interested in contributing:
+This project is in active collaborative development! Please read our [Contributing Guide](CONTRIBUTING.md) to understand the project scope and development workflow.
 
-1. Check the current issues and discussions
-2. Fork the repository
-3. Create a feature branch
-4. Make your changes with tests
-5. Submit a pull request
+**Quick Start:**
+1. Read [ARCHITECTURE.md](ARCHITECTURE.md) to understand the design principles
+2. Check the [current issues](https://github.com/nascjoao/devbubble/issues)
+3. Fork, create a feature branch, and submit a PR
 
 ## 📄 License
 

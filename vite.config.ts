@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 
@@ -5,7 +6,7 @@ export default defineConfig({
   plugins: [
     dts({
       include: ['src/**/*'],
-      exclude: ['src/**/*.stories.ts'],
+      exclude: ['src/**/*.stories.ts', 'src/**/*.test.ts'],
       outDir: 'dist',
       insertTypesEntry: true,
     })
@@ -17,5 +18,8 @@ export default defineConfig({
       fileName: 'index',
       formats: ['es', 'umd']
     }
+  },
+  test: {
+    globals: true,
   }
 });

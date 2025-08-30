@@ -1,29 +1,31 @@
 # DevBubble 🫧
 
-> **⚠️ INITIAL RELEASE - v0.1.0**  
-> Basic widget only. No debugging functionality yet. API will change significantly.
+> **🎉 CURRENT RELEASE - v0.2.0**  
+> Logging API implemented! Visual feedback working. Ready for development use.
 
 **DevBubble is a development-only debugging overlay widget** that displays logs, errors, and debug information in a beautiful, user-friendly interface during development.
 
 **🎯 Core Philosophy:** DevBubble is a **display layer** - your application detects issues, DevBubble makes them beautiful and accessible.
 
-## 🚧 Current Status (v0.1.0)
+## ✅ Current Status (v0.2.0)
 
-- ✅ Basic floating bubble widget (emoji + alert on click)
-- ✅ Configurable positioning 
-- ✅ TypeScript + ES/UMD builds
-- ❌ **Missing:** Logging API, real interface, debugging features
+- ✅ **Logging API** - `error()`, `warn()`, `log()`, `clear()`, `getLogs()`
+- ✅ **Visual feedback** - Bubble changes color based on log severity
+- ✅ **Smart storage** - FIFO system with automatic cleanup
+- ✅ **TypeScript + ES/UMD builds** - Full type safety
+- ✅ **Comprehensive tests** - 50 tests covering all functionality
+- ❌ **Missing:** Panel UI for viewing logs (coming in v0.3.0)
 
-## 🎯 Next Version (v0.2.0)
+## 🚀 Current API (v0.2.0 - Implemented!)
 
-### Planned Minimal API
+### Available Now
 ```typescript
-import { init, error, warn, log } from 'devbubble';
-
-init({ enabled: true, position: 'bottom-right' });
+import { error, warn, log, clear, getLogs } from 'devbubble';
 
 // Simple usage
 error('Email validation failed');
+warn('Deprecated API used');
+log('User logged in', { userId: 123 });
 
 // With rich context
 error('Database connection failed', {
@@ -32,23 +34,18 @@ error('Database connection failed', {
   retryCount: 3
 });
 
-warn('Deprecated method used', {
-  description: 'This will be removed in v2.0.0',
-  method: 'oldFunction()'
-});
+// Clear logs when needed
+clear();
 
-log('User action completed', {
-  description: 'Form submitted successfully',
-  action: 'form-submit',
-  userId: 'user-123'
-});
+// Get all stored logs
+const logs = getLogs(); // Returns LogEntry[]
 ```
 
-### Planned Interface
-- **Expandable bubble** - click to see logs
-- **Categorized list** - colors by type (error/warn/log)  
-- **Rich context** - expandable objects
-- **Timestamps** - when each event occurred
+### Visual States
+- 🔴 **Red bubble** - Errors present  
+- 🟡 **Yellow bubble** - Warnings (no errors)
+- 🔵 **Blue bubble** - Info logs only
+- ⚪ **Gray bubble** - No logs
 
 ## 🎯 Installation
 
@@ -62,28 +59,13 @@ pnpm add devbubble
 
 ## 🚀 Quick Start
 
-### Vanilla JavaScript/TypeScript
-
-```javascript
-import { init } from 'devbubble';
-
-// Initialize with default settings (bottom-right position)
-init();
-
-// Or with custom configuration
-init({ 
-  position: 'top-left',
-  enabled: process.env.NODE_ENV === 'development'
-});
-```
-
-### Configuration Options
-
 ```typescript
-interface DevBubbleConfig {
-  position?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
-  enabled?: boolean;
-}
+import { error, warn, log, clear, getLogs } from 'devbubble';
+
+// The bubble appears automatically when you log something
+error('Email validation failed');
+warn('Deprecated API used');
+log('User logged in', { userId: 123 });
 ```
 
 ## 🎨 Development
@@ -105,19 +87,23 @@ pnpm install
 ### Development Scripts
 
 ```bash
-pnpm storybook    # Start Storybook development server
-pnpm build        # Build library for production
 pnpm dev          # Start Vite development server
+pnpm build        # Build library for production
+pnpm test         # Run tests with coverage
+pnpm test:run     # Run tests once
+pnpm storybook    # Start Storybook development server
 ```
 
 ## 🎯 How It Works
 
 ```typescript
+import { error } from 'devbubble';
+
 // 1. Your app detects a problem
 if (!email.includes('@')) {
   
   // 2. Report to DevBubble with clear summary
-  devBubble.error('Email validation failed', { 
+  error('Email validation failed', { 
     description: 'Email must contain @ symbol',
     field: 'email',
     value: email,
@@ -125,7 +111,7 @@ if (!email.includes('@')) {
   });
   
   // 3. DevBubble displays it visually
-  // (bubble shows red dot, panel shows structured info when clicked)
+  // (bubble appears and turns red to indicate errors)
 }
 ```
 
@@ -142,16 +128,17 @@ if (!email.includes('@')) {
 ## 📖 Roadmap
 
 ### Next Versions
-- [x] **v0.1.0**: Basic widget + positioning *(current)*
-- [ ] **v0.2.0**: Essential API (`error()`, `warn()`, `log()`) + expandable panel
-- [ ] **v0.3.0**: Filtering, search and better context formatting
-- [ ] **v0.4.0**: Themes, advanced configuration
+- [x] **v0.1.0**: Basic widget + positioning *(completed)*
+- [x] **v0.2.0**: Essential API (`error()`, `warn()`, `log()`) + visual feedback *(completed)*
+- [ ] **v0.3.0**: Expandable panel UI + filtering and search
+- [ ] **v0.4.0**: Themes, advanced configuration, positioning
 - [ ] **v1.0.0**: Stable API + comprehensive documentation
 
-### Pending Decisions for v0.2.0
-- Auto-removal strategy for production
-- In-memory log limits
-- Optional `console.*` interception
+### Current Implementation Details (v0.2.0)
+- ✅ FIFO storage with 100 log limit (automatic cleanup)
+- ✅ Safe serialization (handles circular references)
+- ✅ Visual severity indication (red/yellow/blue/gray states)
+- ✅ Full TypeScript support with proper types
 
 ## 🤝 Contributing
 

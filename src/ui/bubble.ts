@@ -1,4 +1,6 @@
 import type { DevBubbleConfig } from '../types';
+import { togglePanelContainer, updatePanelContent } from './panel';
+import { getLogs } from '../api';
 
 const BUBBLE_POSITIONS = {
   'top-left': 'top: 20px; left: 20px;',
@@ -13,6 +15,7 @@ const BUBBLE_STYLES = `
   border: 2px solid #FFFFFF;
   box-shadow: 0 7px 20px -10px rgba(0, 0, 0, 0.2);
   color: white;
+  width: fit-content;
   min-width: 48px;
   min-height: 48px;
   border-radius: 9999px;
@@ -40,7 +43,8 @@ export function createBubbleElement(config: Required<DevBubbleConfig>): HTMLElem
   `;
   
   bubble.onclick = () => {
-    alert('DevBubble clicked!');
+    togglePanelContainer();
+    updatePanelContent(getLogs());
   };
   
   return bubble;

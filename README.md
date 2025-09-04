@@ -1,7 +1,7 @@
 # DevBubble 🫧
 
 > **🎉 CURRENT RELEASE - v0.2.0**  
-> Logging API implemented! Visual feedback working. Ready for development use.
+> Panel UI implemented! Complete logging interface with expandable panel. Ready for development use.
 
 **DevBubble is a development-only debugging overlay widget** that displays logs, errors, and debug information in a beautiful, user-friendly interface during development.
 
@@ -11,16 +11,21 @@
 
 - ✅ **Logging API** - `error()`, `warn()`, `log()`, `clear()`, `getLogs()`
 - ✅ **Visual feedback** - Bubble changes color based on log severity
+- ✅ **Panel UI** - Expandable interface for viewing detailed logs
 - ✅ **Smart storage** - FIFO system with automatic cleanup
 - ✅ **TypeScript + ES/UMD builds** - Full type safety
 - ✅ **Comprehensive tests** - 50 tests covering all functionality
-- ❌ **Missing:** Panel UI for viewing logs (coming in v0.3.0)
 
-## 🚀 Current API (v0.2.0 - Implemented!)
+## 🚀 Current API (v0.2.0 - Available Now!)
 
 ### Available Now
 ```typescript
-import { error, warn, log, clear, getLogs } from 'devbubble';
+import { init, error, warn, log, clear, getLogs } from 'devbubble';
+
+// Initialize DevBubble (call once)
+init(); // Uses default position (bottom-right)
+// or customize position
+init({ position: 'top-left' }); // 'top-left', 'top-right', 'bottom-left', 'bottom-right'
 
 // Simple usage
 error('Email validation failed');
@@ -41,11 +46,12 @@ clear();
 const logs = getLogs(); // Returns LogEntry[]
 ```
 
-### Visual States
+### Visual States & Panel
 - 🔴 **Red bubble** - Errors present  
 - 🟡 **Yellow bubble** - Warnings (no errors)
 - 🔵 **Blue bubble** - Info logs only
 - ⚪ **Gray bubble** - No logs
+- 📋 **Click bubble** - Opens expandable panel with detailed logs
 
 ## 🎯 Installation
 
@@ -60,12 +66,17 @@ pnpm add devbubble
 ## 🚀 Quick Start
 
 ```typescript
-import { error, warn, log, clear, getLogs } from 'devbubble';
+import { init, error, warn, log, clear, getLogs } from 'devbubble';
+
+// Initialize once in your app
+init();
 
 // The bubble appears automatically when you log something
 error('Email validation failed');
 warn('Deprecated API used');
 log('User logged in', { userId: 123 });
+
+// Click the bubble to see detailed logs in the panel
 ```
 
 ## 🎨 Development
@@ -97,12 +108,15 @@ pnpm storybook    # Start Storybook development server
 ## 🎯 How It Works
 
 ```typescript
-import { error } from 'devbubble';
+import { init, error } from 'devbubble';
 
-// 1. Your app detects a problem
+// 1. Initialize DevBubble once
+init();
+
+// 2. Your app detects a problem
 if (!email.includes('@')) {
   
-  // 2. Report to DevBubble with clear summary
+  // 3. Report to DevBubble with clear summary
   error('Email validation failed', { 
     description: 'Email must contain @ symbol',
     field: 'email',
@@ -110,8 +124,9 @@ if (!email.includes('@')) {
     component: 'UserForm' 
   });
   
-  // 3. DevBubble displays it visually
-  // (bubble appears and turns red to indicate errors)
+  // 4. DevBubble displays it visually
+  // - Bubble appears and turns red to indicate errors
+  // - Click bubble to see detailed logs in expandable panel
 }
 ```
 
@@ -129,15 +144,16 @@ if (!email.includes('@')) {
 
 ### Next Versions
 - [x] **v0.1.0**: Basic widget + positioning *(completed)*
-- [x] **v0.2.0**: Essential API (`error()`, `warn()`, `log()`) + visual feedback *(completed)*
-- [ ] **v0.3.0**: Expandable panel UI + filtering and search
-- [ ] **v0.4.0**: Themes, advanced configuration, positioning
+- [x] **v0.2.0**: Essential API (`error()`, `warn()`, `log()`) + panel UI + visual feedback *(completed - current)*
+- [ ] **v0.3.0**: Advanced filtering, search, and theme customization
+- [ ] **v0.4.0**: Performance optimization, advanced configuration
 - [ ] **v1.0.0**: Stable API + comprehensive documentation
 
 ### Current Implementation Details (v0.2.0)
 - ✅ FIFO storage with 100 log limit (automatic cleanup)
 - ✅ Safe serialization (handles circular references)
 - ✅ Visual severity indication (red/yellow/blue/gray states)
+- ✅ Expandable panel interface with real-time updates
 - ✅ Full TypeScript support with proper types
 
 ## 🤝 Contributing

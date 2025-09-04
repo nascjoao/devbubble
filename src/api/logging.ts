@@ -1,5 +1,6 @@
 import { getStorage } from '../core';
 import { generateLogId, safeSerialize } from '../lib';
+import { updatePanelContent } from '../ui/panel';
 import type { LogEntry, LogType } from '../types';
 
 const BUBBLE_SELECTOR = '[data-devbubble="true"]';
@@ -49,6 +50,12 @@ function addLogEntry(type: LogType, summary: string, data?: Record<string, any>)
   
   storage.add(entry);
   updateBubbleVisualState();
+  
+  // Update panel if it's open
+  const panel = document.querySelector('[data-devbubble-panel="true"]');
+  if (panel) {
+    updatePanelContent(storage.getAll());
+  }
 }
 
 /**
@@ -79,6 +86,10 @@ export function clear(): void {
   const storage = getStorage();
   storage.clear();
   updateBubbleVisualState();
+  const panel = document.querySelector('[data-devbubble-panel="true"]');
+  if (panel) {
+    updatePanelContent(storage.getAll());
+  }
 }
 
 /**
